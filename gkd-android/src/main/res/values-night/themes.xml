@@ -1,7 +1,0 @@
-<resources>
-
-    <style name="AppTheme" parent="AppNightTheme" />
-
-    <style name="SplashScreenTheme" parent="SplashScreenNightTheme" />
-
-</resources>
