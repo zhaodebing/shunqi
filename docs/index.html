@@ -78,6 +78,8 @@ h2{font-size:23px;margin:8px 0 0;letter-spacing:-.3px;font-weight:750}
 ul.guard{list-style:none;padding:0;margin:14px 0 0}
 ul.guard li{background:var(--card);border:1px solid var(--line);border-radius:14px;
   padding:13px 16px;margin-bottom:9px;font-size:13.8px;color:var(--ink2);box-shadow:var(--sh)}
+ul.guard li b{display:block;margin-bottom:4px;font-size:13px}
+.note{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--card);border:1px dashed var(--line);color:var(--ink2);font-size:12.5px;line-height:1.7}
 ul.guard b{color:var(--ink);font-weight:650;display:block;margin-bottom:2px;font-size:14px}
 
 /* 下载 */
@@ -133,7 +135,7 @@ footer a{color:var(--green)}
     <a class="btn btn-p" href="https://github.com/zhaodebing/shunqi/releases/latest">下载 APK</a>
     <a class="btn btn-g" href="#how">看看怎么工作</a>
   </div>
-  <p class="meta">Android 8.0+ · arm64-v8a · GPL-3.0 · 最新 6.6.0</p>
+  <p class="meta">Android 8.0+ · arm64-v8a · GPL-3.0 · 最新 8.0.0</p>
   <div class="chips">
     <span class="chip"><b>3.3 MB</b> 安装包</span>
     <span class="chip"><b>0</b> 上报接口</span>
@@ -150,7 +152,7 @@ footer a{color:var(--green)}
 
     <div class="card">
       <h3><span class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></span>看文字就能跳</h3>
-      <p>进页面后 10 秒内持续探测，前 250 毫秒就打 7 枪。先认「跳过 / 跳過 / 略過 / skip」，再找广告容器里的空按钮。</p>
+      <p>进页面后 10 秒内持续探测，前 250 毫秒就打 7 枪。只认「跳过 / 跳過 / 略過 / skip / skipad」，带倒计时数字也算（跳过 3、5s|跳过）。<br><strong>不猜位置、不猜控件 id</strong>——认不出文字就不点，宁可不跳也不误触。</p>
     </div>
     <div class="card">
       <h3><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span>规则兜底</h3>
@@ -173,7 +175,7 @@ footer a{color:var(--green)}
       <div class="row"><b>40–250 ms</b><span>再打 6 枪密集试探，命中就点；点完 150 毫秒复查按钮是否真的消失</span></div>
       <div class="row"><b>330 ms–2.4 s</b><span>放缓到十几次，覆盖慢渲染的 WebView 广告</span></div>
       <div class="row"><b>之后</b><span>只靠页面内容变化补枪，最长 10 秒后彻底停止</span></div>
-      <div class="row dim"><b>判定</b><span>按钮还在 = 没跳掉：不震动、不提示、不计数，换个候选重来</span></div>
+      <div class="row dim"><b>判定</b><span>按钮还在 = 没跳掉：不震动、不提示、不计数，等下一次探测</span></div>
     </div>
   </div>
 </section>
@@ -191,6 +193,7 @@ footer a{color:var(--green)}
       <li><b>冷却是按窗口算的</b>同一个按钮 1.2 秒内只点一次；换了一屏就是新窗口，立刻可以再点。</li>
       <li><b>点了才算</b>点完 150 毫秒复查按钮还在不在，没消失就不提示、不震动、不计数。</li>
     </ul>
+    <p class="note">部分应用的开屏按钮是自绘的、无障碍读不到文字，这类跳不过 —— 在「瞬启熔炉」里把它设成「仅规则」，交给订阅规则处理。宁可不跳，也不误触。</p>
   </div>
 </section>
 
@@ -205,7 +208,7 @@ footer a{color:var(--green)}
         <div style="flex:1"></div>
         <a class="btn btn-p" href="https://github.com/zhaodebing/shunqi/releases/latest">下载 APK</a>
       </div>
-      <p class="meta" style="margin-top:10px">瞬启 6.6.0 · Android 8.0+ · arm64-v8a · 需要开启无障碍服务</p>
+      <p class="meta" style="margin-top:10px">瞬启 8.0.0 · Android 8.0+ · arm64-v8a · 需要开启无障碍服务</p>
       <ol class="steps">
         <li>下载安装，打开瞬启</li>
         <li>按提示开启无障碍服务</li>
